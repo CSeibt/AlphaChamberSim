@@ -1,0 +1,37 @@
+# $Id$
+#
+# Macro file for "rdecay02.cc"
+#
+#
+/control/verbose 2
+###/control/cout/ignoreThreadsExcept 0
+# /run/numberOfThreads 2
+/run/verbose 1
+
+/alpha/det/setTargetLength 3. cm
+
+/alpha/det/setTargetMate Platinum
+/alpha/det/setTargetShape ThreeFourInchDisc
+
+#
+/run/initialize
+#
+/process/list
+
+/alpha/prim/SourceType TargetVolume
+# /alpha/prim/SourceType TargetSurf
+#
+/gun/particle alpha
+# /gun/particle ion
+# /gun/ion 78 190
+/gun/energy 3.175 MeV
+#
+/analysis/setFileName test_platinum
+/analysis/h1/set 0 350 0. 3.5 MeV
+/analysis/ntuple/setActivation 0 true
+/analysis/ntuple/setActivation 1 true
+/analysis/ntuple/setActivation 2 true
+/analysis/ntuple/setActivation 3 true
+#
+/run/printProgress 1000
+/run/beamOn 1000000

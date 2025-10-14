@@ -1,0 +1,78 @@
+# $Id$
+#
+# Decays of U238 in analog MC mode
+#
+#
+/control/verbose 2
+/run/verbose 1
+#
+# set the target/detector geometry
+/alpha/det/setTargetRadius 1. cm
+/alpha/det/setTargetLength 1. cm
+# /rdecay02/det/setDetectorThickness 20. cm
+# /rdecay02/det/setDetectorLength 20. cm
+
+/alpha/det/setCoverThickness 1. nm
+#
+
+/alpha/det/setTargetY  0. cm
+/alpha/det/setTargetX  0. cm
+/alpha/det/setTargetZ  0. cm
+
+/alpha/det/setTargetShape Cylinder
+# /alpha/det/setTargetShape Square
+
+/run/initialize
+#
+/process/list
+/alpha/det/stepMax  1. mm
+#
+# Trying to use gps to make a source
+#
+#/gps/pos/type Point
+# /alpha/prim/SourceType TargetVolume
+# /alpha/prim/SourceType TargetSurf
+# /alpha/prim/SourceType Background_Wall
+# /alpha/prim/SourceType Background_Electrode
+# /alpha/prim/SourceType Background_All
+/alpha/prim/SourceType Muons
+
+# /gps/pos/type Volume
+# /gps/pos/shape Cylinder
+# /gps/pos/centre 0. 0. 50. nm
+# /gps/pos/radius 1. cm
+# /gps/pos/halfz 50. nm
+# /gps/pos/confine Target
+
+# rdm is applied only to the target volume
+# /grdm/noVolumes
+# /grdm/selectVolume Detector
+#
+# place the isotopes in the middle of the target, at rest.
+ # /gun/particle ion
+ # /gun/ion 86 222
+ # /gun/ion 95 241
+ # /gun/energy 0. MeV
+#/gps/particle ion
+#/gps/ion 86 222
+#/gps/energy 0. MeV
+#
+# complete chain decays
+/analysis/setFileName muon.root
+# /analysis/setFileName am241.root
+/analysis/h1/set 0 100 0. 15. MeV
+/analysis/ntuple/setActivation 0 true
+/analysis/ntuple/setActivation 1 true
+/analysis/ntuple/setActivation 2 true
+
+
+/grdm/applyICM false
+/grdm/applyARM false
+# /grdm/nucleusLimits 222 222 86 86
+# /grdm/nucleusLimits 222 218 86 84
+# /grdm/nucleusLimits 222 214 86 84
+#/grdm/hlThreshold 1e-6 s
+#
+/tracking/verbose 0
+/run/printProgress 10000
+/run/beamOn 100000

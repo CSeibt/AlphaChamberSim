@@ -1,0 +1,41 @@
+# $Id$
+#
+# Macro file for "rdecay02.cc"
+#
+#
+/control/verbose 2
+###/control/cout/ignoreThreadsExcept 0
+# /run/numberOfThreads 2
+/run/verbose 1
+
+/alpha/det/setTargetRadius 1. cm
+/alpha/det/setTargetLength 1. um
+
+/alpha/det/setCoverThickness 1. nm
+
+/alpha/det/setTargetY  5. cm
+/alpha/det/setTargetX  0. cm
+/alpha/det/setTargetZ  0. cm
+
+/alpha/det/setTargetShape Square
+#
+/run/initialize
+#
+/process/list
+/alpha/det/stepMax  1. mm
+
+/alpha/prim/SourceType TargetVolume
+#
+/gun/particle alpha
+# /gun/ion 62 147
+/gun/energy 2.248 MeV #from Nuclear Data Sheets 113, 715 (2012)
+#
+/analysis/setFileName alpha_5cm_5cm_0cm
+/analysis/h1/set 0 100 0. 4. MeV
+/analysis/ntuple/setActivation 0 true
+/analysis/ntuple/setActivation 1 true
+/analysis/ntuple/setActivation 2 true
+/analysis/ntuple/setActivation 3 true
+#
+/run/printProgress 100000
+/run/beamOn 10000000

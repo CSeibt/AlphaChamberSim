@@ -1,0 +1,40 @@
+# $Id$
+#
+# Macro file for "rdecay02.cc"
+#
+#
+/control/verbose 2
+###/control/cout/ignoreThreadsExcept 0
+# /run/numberOfThreads 2
+/run/verbose 1
+
+#/alpha/det/setTargetLength 3. cm
+/alpha/det/setTargetRadius 2.54 cm    #here it is the beam radius
+
+/alpha/det/setTargetMate Silicon
+/alpha/det/setTargetShape SiTarget
+
+#
+/run/initialize
+#
+/process/list
+
+/alpha/prim/SourceType IonImplantation
+# /alpha/prim/SourceType TargetSurf
+#
+/gun/particle ion
+# /gun/particle alpha
+/gun/ion 78 190 78 #Pt-190
+# /gun/ion 2 4 #alpha
+/gun/energy 30 keV
+#
+/analysis/setFileName test_Implantation
+/analysis/h1/set 0 350 0. 3.5 MeV
+/analysis/ntuple/setActivation 0 true
+/analysis/ntuple/setActivation 1 true
+#/analysis/ntuple/setActivation 2 true
+#/analysis/ntuple/setActivation 3 true
+/analysis/ntuple/setActivation 4 true
+#
+/run/printProgress 100
+/run/beamOn 1000
